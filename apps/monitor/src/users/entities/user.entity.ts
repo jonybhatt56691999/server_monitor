@@ -1,5 +1,13 @@
+import { Column, Entity, PrimaryColumn } from 'typeorm';
+
+@Entity()
 export class User {
-  id: string;
+  @PrimaryColumn({ type: 'uuid', generated: 'uuid' })
+  id!: string;
+
+  @Column()
   name?: string;
-  email?: string;
+
+  @Column()
+  email!: string;
 }

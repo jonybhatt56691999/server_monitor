@@ -10,8 +10,9 @@ import { User } from './users/entities/user.entity';
     TypeOrmModule.forRoot({
       type: 'better-sqlite3',
       database: 'db.sqlite',
+      entities: [User],
       autoLoadEntities: true,
-      synchronize: false,
+      synchronize: process.env.NODE_ENV !== 'production',
     }),
     UsersModule,
   ],
