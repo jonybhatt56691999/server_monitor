@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './users/entities/user.entity';
+import { RemoteServersModule } from './remote-servers/remote-servers.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { User } from './users/entities/user.entity';
       synchronize: process.env.NODE_ENV !== 'production',
     }),
     UsersModule,
+    RemoteServersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
