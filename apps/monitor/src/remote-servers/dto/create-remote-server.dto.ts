@@ -1,4 +1,4 @@
-import { IsOptional, IsString } from 'class-validator';
+import { IsOptional, IsString, IsObject } from 'class-validator';
 
 export class CreateRemoteServerDto {
   @IsString()
@@ -8,6 +8,6 @@ export class CreateRemoteServerDto {
   @IsString()
   description?: string;
 
-  @Object()
+  @IsObject()
   config!: Record<string, any>;
 }

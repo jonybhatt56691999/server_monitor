@@ -22,7 +22,11 @@ export class UsersService {
   }
 
   findOne(id: string) {
-    return this.userRepository.findOneByOrFail({ id });
+    return this.userRepository.findOneBy({ id });
+  }
+
+  findOneByEmail(email: string) {
+    return this.userRepository.findOneBy({ email });
   }
 
   update(id: string, updateUserDto: UpdateUserDto) {

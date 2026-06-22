@@ -5,9 +5,14 @@ import { UsersModule } from './users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './users/entities/user.entity';
 import { RemoteServersModule } from './remote-servers/remote-servers.module';
+import { AuthModule } from './auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
     TypeOrmModule.forRoot({
       type: 'sqljs',
       location: 'db.sqlite',
@@ -18,6 +23,7 @@ import { RemoteServersModule } from './remote-servers/remote-servers.module';
     }),
     UsersModule,
     RemoteServersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
