@@ -8,8 +8,9 @@ import { User } from './users/entities/user.entity';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: 'better-sqlite3',
-      database: 'db.sqlite',
+      type: 'sqljs',
+      location: 'db.sqlite',
+      autoSave: true,
       entities: [User],
       autoLoadEntities: true,
       synchronize: process.env.NODE_ENV !== 'production',
