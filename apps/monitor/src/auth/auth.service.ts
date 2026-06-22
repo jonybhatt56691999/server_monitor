@@ -7,6 +7,7 @@ import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '@src/users/users.service';
 import { SignUpDto } from './dto/sign-up.dto';
 import * as bcrypt from 'bcrypt';
+import { jwtConstants } from './constants';
 @Injectable()
 export class AuthService {
   constructor(
@@ -51,7 +52,6 @@ export class AuthService {
       sub: user.id,
       email: user.email,
     };
-
     return {
       access_token: await this.jwtService.signAsync(payload),
     };
