@@ -24,7 +24,7 @@ export class RemoteServer {
   description?: string;
 
   @Column()
-  oweenserId!: string;
+  ownerId!: string;
 
   @Column({ type: 'simple-json' })
   config!: Record<string, any>;
