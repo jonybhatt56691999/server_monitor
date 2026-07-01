@@ -44,7 +44,7 @@ export class RemoteServersController {
   @UseGuards(AuthGuard)
   @Get(':id')
   findOne(@Param('id') id: string, @CurrentUser() currentUser: ICurrentUser) {
-    console.log('Current User: ', currentUser);
+    // console.log('Current User: ', currentUser);
     return this.remoteServersService.findOne(id, currentUser.sub);
   }
 
