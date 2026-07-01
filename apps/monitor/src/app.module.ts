@@ -7,6 +7,7 @@ import { User } from './users/entities/user.entity';
 import { RemoteServersModule } from './remote-servers/remote-servers.module';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
+import { LogSourcesModule } from './log-sources/log-sources.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { ConfigModule } from '@nestjs/config';
     UsersModule,
     RemoteServersModule,
     AuthModule,
+    LogSourcesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
