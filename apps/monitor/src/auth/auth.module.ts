@@ -16,7 +16,7 @@ import { AuthGuard } from './auth.guard';
       useFactory: async (config: ConfigService) => ({
         global: true,
         secret: config.get<string>('JWT_SECRET'),
-        signOptions: { expiresIn: '120s' },
+        signOptions: { expiresIn: '60m' },
       }),
     }),
   ],

@@ -3,13 +3,13 @@ import { IsEmail, IsString } from 'class-validator';
 
 export class SignInDto {
   @ApiProperty({
-    example: 'John Doe',
+    example: 'johndoe@gmail.com',
     description: 'User registered email',
   })
   @IsEmail()
   email!: string;
   @ApiProperty({
-    example: '12345',
+    example: '123456',
     description: 'password',
   })
   @IsString()
